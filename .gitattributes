@@ -1,0 +1,7 @@
+# 统一换行：仓库内一律 LF，检出到 Windows 时由 Git 按需转换
+* text=auto eol=lf
+
+# 二进制资源不做任何转换
+*.png binary
+*.ico binary
+*.exe binary
