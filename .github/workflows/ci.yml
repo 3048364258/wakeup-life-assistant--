@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  selfcheck:
+    name: 自检（86 项，纯 Node）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # selfcheck.js 不依赖任何第三方库，不需要 npm install
+      - name: Run selfcheck
+        run: node tools/selfcheck.js
+
+  build:
+    name: 打包（Windows）
+    runs-on: windows-latest
+    needs: selfcheck
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        run: npm ci
+      - name: Build portable
+        run: npm run dist:portable
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wakeup-portable
+          path: dist/*.exe
+          if-no-files-found: error

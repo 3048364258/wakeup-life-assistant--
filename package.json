@@ -1,0 +1,58 @@
+{
+  "name": "wakeup-life-assistant",
+  "version": "3.0.0",
+  "description": "任务闹钟 + 等级进化伙伴 + 梦境手账 + 晨间竞速 + 规则难度引擎的桌面自律助手",
+  "main": "src/main.js",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "alarm",
+    "pomodoro",
+    "habit-tracker",
+    "electron",
+    "self-discipline",
+    "闹钟",
+    "自律"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "check": "node tools/selfcheck.js",
+    "test": "node tools/selfcheck.js",
+    "verify": "node tools/verify_runtime.js",
+    "dist": "npm run check && electron-builder --win nsis",
+    "dist:portable": "npm run check && electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.workbuddy.wakeup",
+    "productName": "醒醒吧",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "src/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "醒醒吧"
+    }
+  }
+}

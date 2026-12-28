@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>醒醒吧 · 自律生活助手</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ========== 闹钟视图 ========== -->
+  <section class="view" id="view-alarm" aria-label="闹钟">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="m19 5 2-2"/></svg></div>
+        <div><h1>醒醒吧</h1><p>不完成任务，别想关掉我</p></div>
+      </div>
+      <button class="icon-btn" id="test-btn" title="测试响铃（不计入记录）" aria-label="测试响铃"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
+    </div>
+    <div class="clock">
+      <div class="time" id="clock-time">00:00<span class="sec">:00</span></div>
+      <div class="date" id="clock-date">加载中</div>
+      <div class="greet" id="clock-greet">准备好迎接新的一天了吗？</div>
+    </div>
+    <div class="stats" id="home-stats">
+      <div class="stat hot"><div class="num" id="st-streak">0<small> 天</small></div><div class="lbl">连续早起</div></div>
+      <div class="stat"><div class="num" id="st-week">0<small> 次</small></div><div class="lbl">本周达标</div></div>
+      <div class="stat"><div class="num" id="st-level">1<small> 级</small></div><div class="lbl">成长等级</div></div>
+    </div>
+    <div class="home-pet hide" id="home-pet" role="button" tabindex="0"></div>
+    <div class="section-head"><h2>我的闹钟</h2><span class="count" id="alarm-count">0 个</span></div>
+    <div class="alarms" id="alarm-list"></div>
+    <div class="dock"><div class="inner">
+      <button class="btn btn-primary" id="add-alarm-btn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>添加闹钟</button>
+      <button class="btn btn-ghost" id="settings-btn" title="设置" aria-label="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div></div>
+  </section>
+
+  <!-- ========== 习惯视图 ========== -->
+  <section class="view hide" id="view-habit" aria-label="习惯打卡">
+    <div class="page-head"><h1>习惯打卡</h1><p>每天一点，积累看得见的改变</p></div>
+    <div class="habit-summary" id="habit-summary"></div>
+    <div class="section-head"><h2>今日习惯</h2><span class="count" id="habit-count">0 项</span></div>
+    <div class="habits" id="habit-list"></div>
+    <div class="dock"><div class="inner">
+      <button class="btn btn-primary" id="add-habit-btn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>添加习惯</button>
+    </div></div>
+  </section>
+
+  <!-- ========== 专注视图 ========== -->
+  <section class="view hide" id="view-focus" aria-label="专注计时">
+    <div class="page-head"><h1>专注计时</h1><p>沉下心来，完成才算数</p></div>
+    <div class="focus-ring" id="focus-ring">
+      <svg viewBox="0 0 240 240" class="focus-svg" aria-hidden="true">
+        <circle cx="120" cy="120" r="104" class="focus-track"/>
+        <circle cx="120" cy="120" r="104" class="focus-progress" id="focus-arc"/>
+      </svg>
+      <div class="focus-center">
+        <div class="focus-time" id="focus-time">25:00</div>
+        <div class="focus-label" id="focus-label">准备开始</div>
+      </div>
+    </div>
+    <div class="focus-presets" id="focus-presets">
+      <button data-m="15">15 分钟</button>
+      <button data-m="25" class="sel">25 分钟</button>
+      <button data-m="45">45 分钟</button>
+      <button data-m="60">60 分钟</button>
+    </div>
+    <div class="focus-control">
+      <button class="btn btn-primary" id="focus-start">开始专注</button>
+      <button class="btn btn-light hide" id="focus-abandon">放弃</button>
+    </div>
+    <div class="focus-note">时间到后需完成一个随机任务，才能确认本次专注有效</div>
+    <div class="focus-stats" id="focus-stats"></div>
+  </section>
+
+  <!-- ========== 计划视图 ========== -->
+  <section class="view hide" id="view-plan" aria-label="今日计划">
+    <div class="page-head"><h1>今日计划</h1><p id="plan-date">今天</p></div>
+    <div class="plan-progress" id="plan-progress"></div>
+    <div class="plans" id="plan-list"></div>
+    <div class="dock"><div class="inner">
+      <button class="btn btn-primary" id="add-plan-btn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>添加待办</button>
+    </div></div>
+  </section>
+
+  <!-- ========== 虚拟生命 ========== -->
+  <section class="view hide" id="view-pet" aria-label="我的伙伴">
+    <div class="page-head"><h1>我的伙伴</h1><p>你早起，它长大；你赖床，它生病</p></div>
+    <div id="pet-view-body"></div>
+  </section>
+
+  <!-- ========== 成长 ========== -->
+  <section class="view hide" id="view-me" aria-label="成长中心">
+    <div class="page-head"><h1>成长中心</h1><p>你的每一点坚持，都有记录</p></div>
+    <div class="level-card" id="level-card"></div>
+    <div class="section-head"><h2>成就徽章</h2><span class="count" id="ach-count">0 / 0</span></div>
+    <div class="achievements" id="ach-list"></div>
+    <div class="section-head"><h2>智能难度</h2><span class="count">规则引擎</span></div>
+    <div class="adaptive-panel" id="adaptive-panel"></div>
+    <div class="section-head"><h2>晨间竞速</h2><span class="count">和昨天的自己比</span></div>
+    <div class="race-panel" id="race-panel"></div>
+    <div class="section-head"><h2>打卡日历</h2><span class="count">最近 5 周</span></div>
+    <div class="calendar" id="calendar"></div>
+    <div class="section-head"><h2>梦境手账</h2><span class="count" id="dream-count">0 个</span></div>
+    <div class="dream-list" id="dream-list"></div>
+    <div class="section-head"><h2>数据洞察</h2></div>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <!-- ========== 底部导航 ========== -->
+  <nav class="tabbar" id="tabbar" aria-label="主导航">
+    <button data-v="alarm" class="sel"><span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/><path d="m19 5 2-2"/></svg></span><span>闹钟</span></button>
+    <button data-v="habit"><span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><span>习惯</span></button>
+    <button data-v="focus"><span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>专注</span></button>
+    <button data-v="plan"><span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16"/><path d="M13 9h4"/><path d="M13 13h4"/></svg></span><span>计划</span></button>
+    <button data-v="pet"><span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="8" r="1.6"/><path d="M12 10c-3 0-5 3-5 5a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3c0-2-2-5-5-5z"/></svg></span><span>伙伴</span></button>
+    <button data-v="me"><span class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg></span><span>成长</span></button>
+  </nav>
+</div>
+
+<!-- ===== 通用编辑弹窗 ===== -->
+<div class="mask" id="edit-mask" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+  <div class="sheet">
+    <div class="grabber" aria-hidden="true"></div>
+    <h3 id="edit-title"><span>添加</span></h3>
+    <div id="edit-body"></div>
+    <div class="sheet-btns">
+      <button class="btn btn-danger hide" id="edit-delete">删除</button>
+      <button class="btn btn-light" id="edit-cancel">取消</button>
+      <button class="btn btn-primary" id="edit-save">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 设置 ===== -->
+<div class="mask" id="settings-mask" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="grabber" aria-hidden="true"></div>
+    <h3>偏好<span>设置</span></h3>
+
+    <div class="field">
+      <label>铃声</label>
+      <div class="seg" id="s-ringtone">
+        <button data-v="classic" class="sel">经典</button>
+        <button data-v="chime">清脆</button>
+        <button data-v="alarm">急促</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>音量 <span id="s-vol-val" style="color:var(--primary)">80%</span></label>
+      <div class="range-wrap"><input type="range" id="s-volume" min="0" max="100" step="5" value="80" aria-label="音量"></div>
+    </div>
+
+    <div class="check-row">
+      <div><div class="t">允许贪睡</div><div class="d">响铃时可选择稍后提醒（有次数上限）</div></div>
+      <div class="switch on" id="s-snooze" role="switch" aria-checked="true" tabindex="0"><div class="knob"></div></div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label>贪睡时长</label>
+      <div class="seg" id="s-snooze-min">
+        <button data-v="3">3 分钟</button><button data-v="5" class="sel">5 分钟</button><button data-v="10">10 分钟</button>
+      </div>
+      <p class="field-hint">每轮响铃最多贪睡 2 次，用完后只能完成任务。</p>
+    </div>
+
+    <div class="check-row" id="s-autolaunch-row" style="margin-top:16px">
+      <div><div class="t">开机自动启动</div><div class="d">系统登录后自动在后台运行</div></div>
+      <div class="switch" id="s-autolaunch" role="switch" aria-checked="false" tabindex="0"><div class="knob"></div></div>
+    </div>
+    <p class="field-hint" id="s-autolaunch-note">正在检测…</p>
+
+    <div class="field" style="margin-top:16px">
+      <label>防作弊 · 退出密码</label>
+      <p class="field-hint" id="s-pwd-state">正在检测…</p>
+      <input type="password" class="text-input" id="s-pwd-input" placeholder="输入新密码（至少 4 位）" maxlength="32" autocomplete="new-password">
+      <div class="row-2">
+        <button class="btn btn-light" id="s-pwd-set">设置密码</button>
+        <button class="btn btn-light" id="s-pwd-clear">取消密码</button>
+      </div>
+      <p class="field-hint">密码只以加盐哈希保存在主进程，页面与本地存储里都没有明文。</p>
+    </div>
+
+    <div class="settings-group-title">新玩法</div>
+    <div class="check-row"><div><div class="t">🐾 虚拟生命陪伴</div><div class="d">早起照顾小家伙，赖床它会生病</div></div><div class="switch on" id="s-petEnabled" role="switch" aria-checked="true" tabindex="0"><div class="knob"></div></div></div>
+    <div class="check-row"><div><div class="t">⚡ 晨间竞速</div><div class="d">记录解锁用时，和昨天的自己比</div></div><div class="switch on" id="s-raceEnabled" role="switch" aria-checked="true" tabindex="0"><div class="knob"></div></div></div>
+    <div class="check-row"><div><div class="t">🌙 梦境手账</div><div class="d">解锁后可随手记下梦境</div></div><div class="switch on" id="s-dreamEnabled" role="switch" aria-checked="true" tabindex="0"><div class="knob"></div></div></div>
+    <div class="check-row"><div><div class="t">🧠 智能难度引擎</div><div class="d">按你的表现推荐挑战强度（规则引擎，非机器学习）</div></div><div class="switch on" id="s-adaptiveEnabled" role="switch" aria-checked="true" tabindex="0"><div class="knob"></div></div></div>
+
+    <div class="settings-group-title">数据</div>
+    <div class="row-2">
+      <button class="btn btn-light" id="s-export">导出备份</button>
+      <button class="btn btn-light" id="s-import">导入备份</button>
+    </div>
+    <input type="file" id="s-import-file" accept=".json,application/json" class="hide">
+    <p class="field-hint" id="s-runtime">—</p>
+
+    <div class="sheet-btns">
+      <button class="btn btn-light" id="s-reset">清空数据</button>
+      <button class="btn btn-primary" id="s-close">完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 退出密码 ===== -->
+<div class="mask" id="password-mask" role="dialog" aria-modal="true">
+  <div class="sheet" style="max-width:340px">
+    <div class="grabber" aria-hidden="true"></div>
+    <h3>验证<span>身份</span></h3>
+    <p class="pwd-tip">输入退出密码才能关闭程序</p>
+    <input type="password" class="text-input" id="pwd-input" placeholder="退出密码" style="text-align:center;font-size:20px;letter-spacing:4px" aria-label="退出密码">
+    <div class="sheet-btns">
+      <button class="btn btn-light" id="pwd-cancel">取消</button>
+      <button class="btn btn-primary" id="pwd-ok">确认退出</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 响铃全屏（任务解锁） ===== -->
+<div class="ring" id="ring" role="dialog" aria-modal="true" aria-label="闹钟响铃">
+  <div class="ring-top">
+    <div class="wake">⏰ 该起床了！完成任务才能关闭</div>
+    <div class="rtime" id="r-time">07:00</div>
+    <div class="rlabel" id="r-label">起床</div>
+  </div>
+  <div class="task-card" id="r-task-card">
+    <div class="task-head">
+      <div class="kind"><span class="kic" id="r-kind-ic" aria-hidden="true">🧮</span><span id="r-kind">数学计算</span></div>
+      <div class="prog">进度 <b id="r-prog">1/3</b></div>
+    </div>
+    <div class="pbar" role="progressbar" aria-label="任务进度"><i id="r-pbar" style="width:0%"></i></div>
+    <div class="question" id="r-question"></div>
+    <div class="countdown hide" id="r-countdown">
+      <span>剩余</span><span class="cd-num" id="r-cd-num">30</span><span>秒</span>
+      <span class="cd-bar"><i id="r-cd-bar"></i></span>
+    </div>
+    <div class="anti-cheat-tip">🔒 响铃期间窗口无法关闭、程序无法退出，任务完成才解锁</div>
+    <div class="ring-bottom">
+      <button class="snooze" id="r-snooze">😴 贪睡 <span id="r-snooze-min">5</span> 分钟</button>
+      <div class="locked" id="r-locked">🔒 完成任务解锁</div>
+    </div>
+    <button class="skip-link" id="r-skip">跳过并记录为失败</button>
+  </div>
+  <div class="done-view hide" id="r-done">
+    <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <h2 id="r-done-title">任务完成！</h2>
+    <p id="r-done-sub">新的一天，从胜利开始 💪</p>
+    <div class="done-extras hide" id="r-done-extras"></div>
+    <button class="btn-go" id="r-finish">完成</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="tasks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

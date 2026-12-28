@@ -1,0 +1,22 @@
+node_modules/
+dist/
+out/
+build/
+
+# 运行时产物
+*.log
+app.log
+ring-pending.json
+auth.json
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地临时
+*.local
+.env
+.env.*
